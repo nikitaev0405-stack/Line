@@ -9,18 +9,55 @@
 
   body {
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);
     font-family: 'Segoe UI', system-ui, sans-serif;
     padding: 20px;
-    overflow: hidden;
+    color: #fff;
   }
 
-  h1 {
+  /* ── Навигация ─────────────────────────────────────────── */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .nav button {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.1);
     color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(6px);
+  }
+
+  .nav button:hover { background: rgba(255,255,255,0.2); }
+
+  .nav button.active {
+    background: #ff4d6d;
+    border-color: #ff4d6d;
+    box-shadow: 0 4px 14px rgba(255,77,109,0.5);
+  }
+
+  /* ── Страницы ──────────────────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── Страница колеса ───────────────────────────────────── */
+  #page-wheel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #page-wheel.active { display: flex; }
+
+  h1 {
     font-size: 1.6rem;
     margin-bottom: 20px;
     text-shadow: 0 2px 10px rgba(0,0,0,0.3);
@@ -39,7 +76,7 @@
     border-radius: 50%;
     box-shadow: 0 0 0 8px rgba(255,255,255,0.15),
                 0 20px 50px rgba(0,0,0,0.4);
-    will-change: transform; /* подсказка браузеру для плавности */
+    will-change: transform;
   }
 
   .pointer {
@@ -85,7 +122,6 @@
     margin-top: 24px;
     min-height: 60px;
     max-width: 90vw;
-    color: #fff;
     font-size: 1.25rem;
     font-weight: 700;
     text-align: center;
@@ -100,16 +136,8 @@
     line-height: 1.35;
   }
 
-  .result.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-
-  .result.placeholder {
-    opacity: 0.55;
-    font-size: 1rem;
-    font-weight: 400;
-  }
+  .result.show { opacity: 1; transform: translateY(0) scale(1); }
+  .result.placeholder { opacity: 0.55; font-size: 1rem; font-weight: 400; }
 
   .result .theme-tag {
     display: inline-block;
@@ -130,6 +158,19 @@
     font-weight: 600;
   }
 
+  .result .new-badge {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: #ffd60a;
+    color: #2b1055;
+    padding: 3px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+
   .heart {
     position: fixed;
     pointer-events: none;
@@ -142,19 +183,152 @@
     0%   { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
     100% { opacity: 0; transform: translateY(-140px) scale(1.6) rotate(25deg); }
   }
+
+  /* ── Страница коллекции ────────────────────────────────── */
+  #page-collection {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .collection-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .collection-header h1 { margin-bottom: 10px; }
+
+  .counter {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffd6e0;
+  }
+
+  .counter .big {
+    font-size: 1.4rem;
+    color: #fff;
+  }
+
+  .progress-bar {
+    width: 100%;
+    max-width: 400px;
+    height: 10px;
+    margin: 12px auto 0;
+    background: rgba(255,255,255,0.15);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff8fa3, #ff4d6d);
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+
+  .theme-block {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+  }
+
+  .theme-block-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .theme-block-title .count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #ffd6e0;
+    background: rgba(255,255,255,0.12);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .compliment-list {
+    list-style: none;
+  }
+
+  .compliment-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border-bottom: 1px dashed rgba(255,255,255,0.12);
+  }
+
+  .compliment-list li:last-child { border-bottom: none; }
+
+  .compliment-list li .mark {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .compliment-list li.unlocked .mark { color: #ffd60a; }
+  .compliment-list li.locked { opacity: 0.35; }
+  .compliment-list li.locked .mark { color: rgba(255,255,255,0.4); }
+
+  .reset-btn {
+    display: block;
+    margin: 24px auto 0;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #ffd6e0;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .reset-btn:hover { background: rgba(255,77,109,0.3); color: #fff; }
 </style>
 </head>
 <body>
 
-  <h1>💕 Колесо комплиментов 💕</h1>
-
-  <div class="wheel-container">
-    <div class="pointer"></div>
-    <canvas id="wheel" width="1000" height="1000"></canvas>
-    <button class="spin-btn" id="spinBtn">КРУТИТЬ</button>
+  <!-- Навигация -->
+  <div class="nav">
+    <button id="nav-wheel" class="active">🎡 Колесо</button>
+    <button id="nav-collection">📋 Коллекция</button>
   </div>
 
-  <div class="result placeholder" id="result">Нажми «Крутить» 😉</div>
+  <!-- Страница 1: Колесо -->
+  <div class="page active" id="page-wheel">
+    <h1>💕 Колесо комплиментов 💕</h1>
+
+    <div class="wheel-container">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="1000" height="1000"></canvas>
+      <button class="spin-btn" id="spinBtn">КРУТИТЬ</button>
+    </div>
+
+    <div class="result placeholder" id="result">Нажми «Крутить» 😉</div>
+  </div>
+
+  <!-- Страница 2: Коллекция -->
+  <div class="page" id="page-collection">
+    <div class="collection-header">
+      <h1>📋 Собранные комплименты</h1>
+      <div class="counter" id="counter">Собрано комплиментов <span class="big">0</span> из 57</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="collectionList"></div>
+
+    <button class="reset-btn" id="resetBtn">Сбросить прогресс</button>
+  </div>
 
 <script>
   // ── Темы и комплименты ───────────────────────────────────
@@ -267,8 +441,28 @@
       ]
     }
   ];
-  // ─────────────────────────────────────────────────────────
 
+  const TOTAL = THEMES.reduce((s, t) => s + t.items.length, 0); // 57
+  const STORAGE_KEY = "wheel-compliments-unlocked";
+
+  // ── Загрузка/сохранение прогресса ────────────────────────
+  // Храним массив id вида "themeIndex-itemIndex"
+  function loadUnlocked() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? new Set(JSON.parse(raw)) : new Set();
+    } catch (e) { return new Set(); }
+  }
+
+  function saveUnlocked(set) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+    } catch (e) { /* localStorage может быть недоступен */ }
+  }
+
+  let unlocked = loadUnlocked();
+
+  // ── Рисование колеса ─────────────────────────────────────
   const canvas   = document.getElementById("wheel");
   const ctx      = canvas.getContext("2d");
   const spinBtn  = document.getElementById("spinBtn");
@@ -282,7 +476,6 @@
 
   let currentRotation = 0;
 
-  // ── Рисование колеса ─────────────────────────────────────
   function drawWheel() {
     ctx.clearRect(0, 0, size, size);
     ctx.save();
@@ -293,7 +486,6 @@
       const start = i * segAngle;
       const end   = start + segAngle;
 
-      // Сектор
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radius, start, end);
@@ -301,12 +493,10 @@
       ctx.fillStyle = THEMES[i].color;
       ctx.fill();
 
-      // Обводка
       ctx.strokeStyle = "rgba(255,255,255,0.55)";
       ctx.lineWidth = 3;
       ctx.stroke();
 
-      // Текст темы
       ctx.save();
       ctx.rotate(start + segAngle / 2);
       ctx.textAlign = "right";
@@ -319,7 +509,6 @@
       ctx.restore();
     }
 
-    // Центральный круг
     ctx.beginPath();
     ctx.arc(0, 0, 62, 0, Math.PI * 2);
     ctx.fillStyle = "#fff";
@@ -329,12 +518,11 @@
   }
 
   // ── Выпавшая тема ────────────────────────────────────────
-  function getWinningTheme() {
+  function getWinningThemeIndex() {
     const norm = ((currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
     let pointerAngle = (-Math.PI / 2 - norm) % (Math.PI * 2);
     if (pointerAngle < 0) pointerAngle += Math.PI * 2;
-    const idx = Math.floor(pointerAngle / segAngle) % segCount;
-    return THEMES[idx];
+    return Math.floor(pointerAngle / segAngle) % segCount;
   }
 
   // ── Вращение ─────────────────────────────────────────────
@@ -372,13 +560,25 @@
         currentRotation = targetRotation % (Math.PI * 2);
         drawWheel();
 
-        const winner = getWinningTheme();
-        const compliment = winner.items[Math.floor(Math.random() * winner.items.length)];
+        const themeIdx = getWinningThemeIndex();
+        const theme = THEMES[themeIdx];
+
+        // Выбираем случайный комплимент из темы
+        const itemIdx = Math.floor(Math.random() * theme.items.length);
+        const compliment = theme.items[itemIdx];
+
+        // Запоминаем как полученный
+        const id = `${themeIdx}-${itemIdx}`;
+        const isNew = !unlocked.has(id);
+        unlocked.add(id);
+        saveUnlocked(unlocked);
 
         resultEl.classList.remove("placeholder");
         resultEl.innerHTML =
-          `<span class="theme-tag">${winner.name}</span>` +
-          `<span class="compliment">${compliment}</span>`;
+          `<span class="theme-tag">${theme.name}</span>` +
+          `<span class="compliment">${compliment}` +
+          (isNew ? `<span class="new-badge">новое!</span>` : "") +
+          `</span>`;
         resultEl.classList.add("show");
 
         spawnHearts();
@@ -409,9 +609,84 @@
     }
   }
 
+  // ── Коллекция ────────────────────────────────────────────
+  const counterEl    = document.getElementById("counter");
+  const progressFill = document.getElementById("progressFill");
+  const collectionListEl = document.getElementById("collectionList");
+
+  function renderCollection() {
+    // Счётчик
+    const count = unlocked.size;
+    counterEl.innerHTML = `Собрано комплиментов <span class="big">${count}</span> из ${TOTAL}`;
+    progressFill.style.width = `${(count / TOTAL) * 100}%`;
+
+    // Блоки по темам
+    let html = "";
+    THEMES.forEach((theme, tIdx) => {
+      const totalInTheme = theme.items.length;
+      let gotInTheme = 0;
+      theme.items.forEach((_, iIdx) => {
+        if (unlocked.has(`${tIdx}-${iIdx}`)) gotInTheme++;
+      });
+
+      html += `<div class="theme-block">`;
+      html += `<div class="theme-block-title">`;
+      html += `<span>${theme.name}</span>`;
+      html += `<span class="count">${gotInTheme} / ${totalInTheme}</span>`;
+      html += `</div>`;
+      html += `<ul class="compliment-list">`;
+
+      theme.items.forEach((text, iIdx) => {
+        const id = `${tIdx}-${iIdx}`;
+        const got = unlocked.has(id);
+        html += `<li class="${got ? "unlocked" : "locked"}">`;
+        html += `<span class="mark">${got ? "💖" : "🔒"}</span>`;
+        html += `<span>${got ? text : "Ещё не получено…"}</span>`;
+        html += `</li>`;
+      });
+
+      html += `</ul></div>`;
+    });
+
+    collectionListEl.innerHTML = html;
+  }
+
+  // ── Переключение страниц ─────────────────────────────────
+  const navWheel = document.getElementById("nav-wheel");
+  const navColl  = document.getElementById("nav-collection");
+  const pageWheel = document.getElementById("page-wheel");
+  const pageColl  = document.getElementById("page-collection");
+
+  function showPage(page) {
+    if (page === "wheel") {
+      pageWheel.classList.add("active");
+      pageColl.classList.remove("active");
+      navWheel.classList.add("active");
+      navColl.classList.remove("active");
+    } else {
+      pageWheel.classList.remove("active");
+      pageColl.classList.add("active");
+      navWheel.classList.remove("active");
+      navColl.classList.add("active");
+      renderCollection(); // обновляем при открытии
+    }
+  }
+
+  navWheel.addEventListener("click", () => showPage("wheel"));
+  navColl.addEventListener("click", () => showPage("collection"));
+
+  // ── Сброс ────────────────────────────────────────────────
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Точно сбросить весь прогресс? Все собранные комплименты исчезнут.")) return;
+    unlocked = new Set();
+    saveUnlocked(unlocked);
+    renderCollection();
+  });
+
   // ── Старт ────────────────────────────────────────────────
   spinBtn.addEventListener("click", spin);
   drawWheel();
+  renderCollection(); // чтобы счётчик был актуален сразу
 </script>
 </body>
 </html>
